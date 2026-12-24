@@ -32,7 +32,7 @@ def check():
             for ref in r.get("refs", {}).values():
                 assert token(ref["key"]) in keys
     cases = load("fixtures/cases")
-    assert len({v["name"] for v in cases}) == len(cases) >= 52
+    assert len({v["name"] for v in cases}) == len(cases) >= 58
     for v in cases:
         assert v["op"] in {"validate", "domain"} and type(v["valid"]) is bool
         target = load(

@@ -26,7 +26,7 @@ A reference targets another complete key. Those choices describe how long a
 relationship should last, independently of table, document or cache layout.
 
 Run `python3 check.py` with Python 3.11+ to check the corpus, key samples and
-positive snapshot closure offline. [cases.json](fixtures/cases.json) adds 52
+positive snapshot closure offline. [cases.json](fixtures/cases.json) adds 58
 acceptance vectors, including the unchanged snapshots. The Python checker
 checks the corpus itself. Each runtime executes the actual positive and
 negative validations in its own tests.

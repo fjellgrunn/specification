@@ -31,7 +31,9 @@ described below are closed. Each kind declares five required members.
 * `views` maps a name to an ordered, duplicate-free list of declared fields.
 
 Portable integers have magnitude at most 9007199254740991, with negative
-zero equal to zero. A boolean is never an integer. Strings contain Unicode
+zero equal to zero. Compare parsed integers by value. Return `0` for `-0.0`
+and `1` for `1.0`. This also applies to keys, parent locations, references,
+versions, limits and data fields. Do not coerce numeric strings. A boolean is never an integer. Strings contain Unicode
 scalars and no U+0000. String identifiers have 1–256 scalars. Binary values,
 fractions and local timestamps need an explicit application encoding.
 
