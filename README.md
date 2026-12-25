@@ -1,4 +1,10 @@
+[![Fjell Specification · Reference. The Portable Item model.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/specification.jpg)](https://getfjell.com/portable.html#tools)
+
+[Field guide](https://getfjell.com/portable.html#tools) · [Library map](https://getfjell.com/architecture.html) · [For agents](https://getfjell.com/agents.html)
+
 # Fjell portable Items · Draft 1
+
+> Start here when two implementations disagree. Write down the typed key and the answer the application needs before comparing the storage layouts.
 
 **Can ledger entry zero make a round trip without changing its owner?** Can a
 player transfer clubs without moving yesterday's goals? A portable model needs
