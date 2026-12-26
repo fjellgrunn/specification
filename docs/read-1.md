@@ -36,7 +36,7 @@ principals and raw evidence stay outside the envelope.
 
 An authorized owner payload has view, build, shard, rev, failed, total and
 optionally ids. Within a bound stream view and build may be factored out.
-Counts are safe nonnegative integers and failed ≤ total. In this view ids are
+Counts are safe nonnegative integers and failed ≤ total. Reject an aggregate that would exceed 9007199254740991 before adding, without returning a rounded result. In this view ids are
 strictly increasing distinct zero-based test numbers less than total, with
 length failed. Omitted ids means count only, even when failed is zero.
 An empty list attests complete detail. Reject malformed messages atomically.
