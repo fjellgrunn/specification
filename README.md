@@ -57,3 +57,5 @@ natively in each language. Tools have one implementation each
 Synthetic records adapted from
 [example-team](https://github.com/fjellgrunn/example-team/tree/785acd728d555d5a5e91841f5bb22b3ba64e72cc/fixtures),
 Apache-2.0. See [LICENSE](LICENSE).
+
+[Adaptive read profile 1](docs/read-1.md) defines owner cuts and partial detail.

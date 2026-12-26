@@ -38,3 +38,5 @@ silently fill in missing fields or treat an unsupported guarantee as available.
 ```sh
 python3 check.py
 ```
+
+For owner cuts use [read-1](docs/read-1.md) and the versioned conformance fixture.

@@ -18,7 +18,8 @@
   "integration": {
     "surface": [
       "domain.schema.json",
-      "check.py"
+      "check.py",
+      "docs/read-1.md"
     ],
     "approach": "Read the schema beside the valid and rejected examples. Use the repository checker to distinguish structural acceptance from agreement on the query results.",
     "discovery": "Start at the root of the checked-out project. Match its revision to the consuming lockfile or the example's edition."
