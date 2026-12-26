@@ -30,3 +30,5 @@ Give the exact rule, fixture path and observed difference before requesting a ch
 Record the revision, runtime, command, exit status and skipped services. Separate the observed baseline, the observed application result and what remains unverified. Stop when the version or surface differs from the one reviewed. Request an updated source reference before proceeding.
 
 [Integration](use.md) · [Machine contract](../FJELL_AGENT.json)
+
+Check [read-1](../docs/read-1.md) for loss of support across revisions.
