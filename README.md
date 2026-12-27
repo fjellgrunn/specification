@@ -1,35 +1,46 @@
-[![Fjell Specification · Reference. The Portable Item model.](https://raw.githubusercontent.com/fjellgrunn/.github/852d51c72c2be6148576036a765d66b113c54f45/art/specification.jpg)](https://getfjell.com/portable.html#tools)
+# Fjell Portable Item specification
 
-[Field guide](https://getfjell.com/portable.html#tools) · [Library map](https://getfjell.com/architecture.html) · [For agents](https://getfjell.com/agents.html)
+This repository defines how TypeScript, Python and Rust represent the same record, including its typed key, parent keys, fields, references and event timestamps. It contains the [profile](docs/profile.md), [JSON Schema](domain.schema.json), [storage operations](docs/operations.md) and test data.
 
-# Fjell portable Items · Draft 1
+The portable profile is optional. A Fjell 5 application may need a lossless mapping for embedded data, optional fields or additional event metadata. Reject data the profile cannot represent. The existing Fjell 5 wire format stays unchanged.
 
-> Start here when two implementations disagree. Write down the typed key and the answer the application needs before comparing the storage layouts.
+[Item model](https://getfjell.com/items.html) · [Conformance tests](https://github.com/fjellgrunn/conformance) · [Agent playbook](docs/playbooks.md) · [Source releases](https://github.com/fjellgrunn/specification/releases)
 
-**Can ledger entry zero make a round trip without changing its owner?** Can a
-player transfer clubs without moving yesterday's goals? A portable model needs
-to retain the answers to those questions as well as the data types.
+## Identify a record
 
-This repository defines a small, testable profile of the [Fjell 5 Item
-model](https://getfjell.com/items.html). Existing applications can opt in at
-a boundary. It makes no changes to the Fjell 5 wire format. Existing Items
-with embedded data, optional fields or additional event metadata may need a
-lossless mapping or a future profile. Reject unsupported data explicitly.
+A primary Item has an independent key. A contained Item also has a parent path. This is the key of [ledger entry 0](fixtures/ledger-items.json).
 
-[Normative profile](docs/profile.md) · [CRUD and storage](docs/operations.md) ·
-[Agent playbook](docs/playbooks.md) · [JSON Schema](domain.schema.json) ·
-[Conformance](https://github.com/fjellgrunn/conformance)
+```json
+{
+  "kt": "entry",
+  "pk": 0,
+  "loc": [
+    {
+      "kt": "statement",
+      "lk": "2026-11"
+    },
+    {
+      "kt": "account",
+      "lk": "acct-7"
+    }
+  ]
+}
+```
 
-## Try the two journeys
+The immediate parent is the statement. Its parent is the account. A SQL lookup must match all three identifiers. Preserve the numeric ID `0` as a number. The independent merchant reference can change without changing the entry key.
 
-| Domain | Identity | Relationship | Acceptance test |
+## Query data from independent sources
+
+The [adaptive read profile](docs/read-1.md) defines the required revision of each owner, how to combine disjoint results and what to return when an input is missing. A confirmed total and a complete list of IDs are separate guarantees.
+
+<a id="try-the-two-journeys"></a>
+
+## Check the fixtures
+
+| Fixture | Record | Relationship | Expected result |
 | --- | --- | --- | --- |
-| [Cup](fixtures/cup.json) | [Appearance 0](fixtures/cup-items.json) belongs to match m42 | Its registration belongs to a season and team and references a player | The scorer and team stay fixed after a transfer |
-| [Ledger](fixtures/ledger.json) | [Entry 0](fixtures/ledger-items.json) belongs to a statement and account | It references a merchant independently of ownership | Two USD entries total −3550 minor units and retain their original merchant |
-
-A PItem has its own identity. A CItem needs the full, ordered owner path.
-A reference targets another complete key. Those choices describe how long a
-relationship should last, independently of table, document or cache layout.
+| [Ledger](fixtures/ledger.json) | [Entry 0](fixtures/ledger-items.json) | An entry belongs to a statement and account and references a merchant | Two USD entries total −3550 minor units and retain their original merchant |
+| [Cup sample](fixtures/cup.json) | [Appearance 0](fixtures/cup-items.json) | An appearance references the registration recorded for match m42 | A subsequent transfer preserves the original attribution |
 
 Run `python3 check.py` with Python 3.11+ to check the corpus, key samples and
 positive snapshot closure offline. [cases.json](fixtures/cases.json) adds 58
@@ -52,10 +63,8 @@ negative validations in its own tests.
 natively in each language. Tools have one implementation each
 ([Doctor](https://github.com/fjellgrunn/doctor),
 [Studio](https://github.com/fjellgrunn/studio),
-[MCP](https://github.com/fjellgrunn/mcp)). All are source previews.
+[MCP](https://github.com/fjellgrunn/mcp)). The tools and libraries have separate source releases.
 
 Synthetic records adapted from
 [example-team](https://github.com/fjellgrunn/example-team/tree/785acd728d555d5a5e91841f5bb22b3ba64e72cc/fixtures),
 Apache-2.0. See [LICENSE](LICENSE).
-
-[Adaptive read profile 1](docs/read-1.md) defines owner cuts and partial detail.
